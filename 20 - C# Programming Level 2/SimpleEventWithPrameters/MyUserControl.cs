@@ -14,13 +14,13 @@ namespace SimpleEventWithPrameters
     {
 
         // Define a custom event handler delegate with parameters
-        public  event Action<int> OnCalculationComplete;
+        public event EventHandler OnCalculationComplete;
         // Create a protected method to raise the event with a parameter
         protected virtual void CalculationComplete(int PersonID)
         { 
             if (OnCalculationComplete != null)
             {
-                OnCalculationComplete.Invoke(PersonID); // Raise the event with the parameter
+                OnCalculationComplete.Invoke(this, EventArgs.Empty); // Raise the event with the parameter
             }
         }
 
