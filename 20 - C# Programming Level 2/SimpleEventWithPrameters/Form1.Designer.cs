@@ -40,7 +40,7 @@
             this.myUserControl1.Name = "myUserControl1";
             this.myUserControl1.Size = new System.Drawing.Size(505, 162);
             this.myUserControl1.TabIndex = 0;
-            this.myUserControl1.OnCalculationComplete += new System.Action<int>(this.myUserControl1_OnCalculationComplete_1);
+            this.myUserControl1.OnCalculationComplete += new System.Action<int>(this.myUserControl1_OnCalculationComplete);
             // 
             // Form1
             // 
@@ -50,6 +50,7 @@
             this.Controls.Add(this.myUserControl1);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
 
         }

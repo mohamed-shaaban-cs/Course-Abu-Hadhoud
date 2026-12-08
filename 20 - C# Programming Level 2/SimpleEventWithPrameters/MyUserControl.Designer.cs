@@ -130,6 +130,7 @@
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "MyUserControl";
             this.Size = new System.Drawing.Size(505, 162);
+            this.Load += new System.EventHandler(this.MyUserControl_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

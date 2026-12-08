@@ -14,31 +14,35 @@ namespace SimpleEventWithPrameters
     {
 
         // Define a custom event handler delegate with parameters
-        public event Action<int> OnCalculationComplete;
+        public  event Action<int> OnCalculationComplete;
         // Create a protected method to raise the event with a parameter
         protected virtual void CalculationComplete(int PersonID)
-        {
-            Action<int> handler = OnCalculationComplete;
-            if (handler != null)
+        { 
+            if (OnCalculationComplete != null)
             {
-                handler(PersonID); // Raise the event with the parameter
+                OnCalculationComplete.Invoke(PersonID); // Raise the event with the parameter
             }
         }
 
         public MyUserControl()
         {
             InitializeComponent();
+            
         }
 
         private void btnCalculate_Click(object sender, EventArgs e)
         {
+            
             int Result =  Convert.ToInt32 ( txtNumber1.Text) + Convert.ToInt32(txtNumber2.Text);
             lblResult.Text = Result.ToString();
 
-            if (OnCalculationComplete != null)
-                // Raise the event with a parameter
-                CalculationComplete(Result);
+             CalculationComplete(Result);
 
+        }
+
+        private void MyUserControl_Load(object sender, EventArgs e)
+        {
+            
         }
     }
 }
