@@ -9,8 +9,8 @@ class Program
 
     static predicate<int> dlIsOdd = IsOdd;
 
-
-    static Predicate <int> IsEvenPredicate = IsEven;
+        
+    static Predicate <int> IsEvenPredicate =  /* paramertarz */ (x) => /* Return value Or Logic of the method */ (x % 2 == 0);
 
     // Define a method that squares a number
     static bool IsEven(int x)

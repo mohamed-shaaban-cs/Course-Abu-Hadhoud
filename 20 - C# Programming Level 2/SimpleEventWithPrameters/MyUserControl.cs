@@ -14,13 +14,21 @@ namespace SimpleEventWithPrameters
     {
 
         // Define a custom event handler delegate with parameters
-        public event EventHandler OnCalculationComplete;
+        public event EventHandler<int> OnCalculationComplete;
+        public event EventHandler OnCalculationComplete1;
         // Create a protected method to raise the event with a parameter
         protected virtual void CalculationComplete(int PersonID)
         { 
             if (OnCalculationComplete != null)
             {
-                OnCalculationComplete.Invoke(this, EventArgs.Empty); // Raise the event with the parameter
+                OnCalculationComplete.Invoke(this, PersonID); // Raise the event with the parameter
+            }
+        }
+        protected virtual void CalculationComplete1(int PersonID)
+        { 
+            if (OnCalculationComplete1 != null)
+            {
+                OnCalculationComplete1.Invoke(this, EventArgs.Empty); // Raise the event with the parameter
             }
         }
 
@@ -36,7 +44,7 @@ namespace SimpleEventWithPrameters
             int Result =  Convert.ToInt32 ( txtNumber1.Text) + Convert.ToInt32(txtNumber2.Text);
             lblResult.Text = Result.ToString();
 
-             CalculationComplete(Result);
+             CalculationComplete1(Result);
 
         }
 

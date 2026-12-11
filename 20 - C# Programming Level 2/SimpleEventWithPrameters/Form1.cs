@@ -21,7 +21,7 @@ namespace SimpleEventWithPrameters
             
         }
 
-        private void myUserControl1_OnCalculationComplete(int PersonID)
+        private void myUserControl1_OnCalculationComplete(object sender, int PersonID)
         {
             MessageBox.Show("Calculation completed for Person ID: " + PersonID);
         }
