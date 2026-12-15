@@ -1,8 +1,21 @@
 ﻿using System;
+using System.Diagnostics;
+using System.Diagnostics.Tracing;
 using System.IO;
 //you should add refrence to the project for System.Runtime.Serialization library
 using System.Runtime.Serialization.Json;
 
+[Serializable]
+public class MyClass
+{
+    // Will be serialized
+    public int SerializedField;
+
+
+    // Will not be serialized
+    [NonSerialized]
+    public int NonSerializedField;
+}
 
 
 [Serializable]
@@ -10,16 +23,38 @@ public class Person
 {
     public string Name { get; set; }
     public int Age { get; set; }
+
+     [Conditional("DEBUG")]
+    static public void DeserializationPerson(DataContractJsonSerializer serializer)
+    {
+        // Deserialize the object back
+        using (FileStream stream = new FileStream("person.json", FileMode.Open))
+        {
+            Person deserializedPerson = (Person)serializer.ReadObject(stream);
+            Console.WriteLine($"Name: {deserializedPerson.Name}, Age: {deserializedPerson.Age}");
+
+
+        }
+    }
+
 }
+
 [Serializable]
 public class user
 {
     public string username { get; set; }
-    public string password { get; set; }
+
+
+    [NonSerialized]
+    public string password;
+
+  
 }
 
 class Program
 {
+    
+
     static void Main()
     {
         // Create an instance of the Person class
@@ -43,8 +78,10 @@ class Program
             File.WriteAllText("person.json", jsonString);
         }
 
+        // Deserialize the object back
+        Person.DeserializationPerson(serializer);
 
-
+        // serialize the object 
         using (MemoryStream stream = new MemoryStream())
         {
             serializer2.WriteObject(stream, user);
@@ -54,20 +91,11 @@ class Program
             File.WriteAllText("user.json",jesonstring);
         }
 
-
+        // Deserialize the object back
         using (FileStream file = new FileStream("user.json", FileMode.Open))
         {
             user deserializeduser = (user)serializer2.ReadObject(file);
             Console.WriteLine($"Username : {deserializeduser.username}, Password : {deserializeduser.password}");
-        }
-
-        // Deserialize the object back
-        using (FileStream stream = new FileStream("person.json", FileMode.Open))
-        {
-            Person deserializedPerson = (Person)serializer.ReadObject(stream);
-            Console.WriteLine($"Name: {deserializedPerson.Name}, Age: {deserializedPerson.Age}");
-            Console.ReadKey();
-
         }
     }
 }

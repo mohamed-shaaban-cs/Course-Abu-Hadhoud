@@ -8,11 +8,12 @@ class Program
     static void Main()
     {
         // Get the assembly containing the System.String type
-        Type stringType = typeof(string);
+        Assembly mscorlib = typeof(string).Assembly;
 
-        //Assembly mscorlib = typeof(string).Assembly;
-
-        //Type stringType = mscorlib.GetType("System.String");
+        // Get the System.String type
+        Type stringType = mscorlib.GetType("System.String");
+        
+        //Type stringType = typeof(string);  
 
         if(stringType != null)
         {
