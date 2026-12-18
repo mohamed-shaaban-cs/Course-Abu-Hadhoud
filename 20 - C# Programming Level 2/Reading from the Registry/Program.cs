@@ -19,8 +19,8 @@ class Program
     }
     static void Main()
     {
-        //string KeyPath = @"HKEY_LOCAL_MACHINE\SOFTWARE\MySoftware";
-        string KeyPath = @"HKEY_CURRENT_USER\SOFTWARE\MySoftware";
+        string KeyPath = @"HKEY_LOCAL_MACHINE\SOFTWARE\MySoftware";
+        //string KeyPath = @"HKEY_CURRENT_USER\SOFTWARE\MySoftware";
 
         string ValueName = "MyValue";
 
@@ -28,17 +28,20 @@ class Program
 
         try
         {
-            Registry.SetValue(KeyPath, ValueName2, new User("Hamo", "1234")); //Wrong way to Write Object in Registry
+            //Registry.SetValue(KeyPath, ValueName2, new User("Hamo", "1234")); //Wrong way to Write Object in Registry
 
-            User user = Registry.GetValue(KeyPath, ValueName2, null) as User;
+            //User user = Registry.GetValue(KeyPath, ValueName2, null) as User;
 
-            if(user  != null ) //it is Allways = null   
-            Console.WriteLine($"The Value Of {ValueName2} is  username : {user.UserName} And Password {user.Password}");
+            //if (user != null) //it is Allways = null   
+            //    Console.WriteLine($"The Value Of {ValueName2} is  username : {user.UserName} And Password {user.Password}");
+
+
+            Registry.SetValue(KeyPath, ValueName, "Mohamed's Data");
 
             string Value = Registry.GetValue(KeyPath, ValueName, null) as string;
 
-            if(Value != null) 
-            Console.WriteLine($"The Value Of {ValueName} is {Value}");
+            if (Value != null)
+                Console.WriteLine($"The Value Of {ValueName} is {Value}");
 
         }
         catch (Exception ex)
