@@ -1,0 +1,51 @@
+﻿using System;
+using System.Security.Cryptography;
+using System.Text;
+
+class Program
+{
+    static void Main()
+    {
+        // Input data
+        string data = "1234";
+
+        // Compute the SHA-256 hash of the input data
+        string hashedData = ComputeHash(data);
+
+        if (hashedData == "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4")
+            Console.WriteLine("Login Successfully");
+        else
+            Console.WriteLine("Login Fialed");
+
+        //// Display the original data and its hash
+        //Console.WriteLine($"Original Data: {data}");
+        Console.WriteLine($"Hashed Data: {hashedData}");
+
+        ///*
+        // The SHA-256 hash output is represented as a 64-character hexadecimal string 
+        // because each character in a hexadecimal representation represents 4 bits. 
+        // Since SHA-256 produces a 256-bit hash value, 
+        // the hexadecimal representation requires 256 bits / 4 bits per character = 64 characters.
+        // */
+        //Console.WriteLine($"Hashed Data Length: {hashedData.Length}");
+
+
+        // Pause to keep the console window open for viewing the results
+        Console.ReadKey();
+    }
+
+    static string ComputeHash(string input)
+    {
+        //SHA is Secutred Hash Algorithm.
+        // Create an instance of the SHA-256 algorithm
+        using (SHA256 sha256 = SHA256.Create())
+        {
+            // Compute the hash value from the UTF-8 encoded input string
+            byte[] hashBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(input));
+
+            // Convert the byte array to a lowercase hexadecimal string
+            return BitConverter.ToString(hashBytes).Replace("-", "").ToLower();
+        }
+    }
+
+}
